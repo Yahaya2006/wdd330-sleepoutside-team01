@@ -1,6 +1,11 @@
 // ExternalServices.mjs (renamed from ProductData.mjs)
 // Handles every request to the backend server.
-const baseURL = import.meta.env.VITE_SERVER_URL;
+// The backend URL. Use the VITE_SERVER_URL variable if it is set (local .env
+// or Render's environment settings), otherwise fall back to the course backend
+// so products still load. The trailing slash keeps the endpoint paths valid.
+const baseURL = (
+  import.meta.env.VITE_SERVER_URL || "https://wdd330-backend-osp8.onrender.com/"
+).replace(/\/?$/, "/");
 
 // The product categories on the site (used by the search)
 const CATEGORIES = ["tents", "backpacks", "sleeping-bags", "hammocks"];
