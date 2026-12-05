@@ -6,12 +6,11 @@ export default class ProductDetails {
     this.productId = productId;
     // Creates an empty object to hold the product details later.
     this.product = {};
-    // Provides access to the product data source. 
+    // Provides access to the product data source.
     this.dataSource = dataSource;
   }
 
-
-  // Initializes the product details by retrieving the selected product, 
+  // Initializes the product details by retrieving the selected product,
   // displaying it, and setting up the Add to Cart button.
   async init() {
     // Retrieves the selected product using its ID and stores its details.
@@ -23,14 +22,10 @@ export default class ProductDetails {
     // NEW: displays the breadcrumb trail for this product.
     this.renderBreadcrumb();
 
-
     // Adds an event listener to the Add to Cart button.
-    document
-      .getElementById("addToCart")
-      .addEventListener("click", () => {
-        console.log("Add to Cart clicked");
-        this.addProductToCart(this.product);
-      });
+    document.getElementById("addToCart").addEventListener("click", () => {
+      this.addProductToCart(this.product);
+    });
   }
 
   addProductToCart(product) {
@@ -55,9 +50,30 @@ export default class ProductDetails {
     // Saves the updated array
     setLocalStorage("so-cart", cart);
     window.dispatchEvent(new Event("cartUpdated"));
+    this.animateCartIcon();
   }
 
-  // Dynamically displays the selected product's details by 
+  // Triggers a bounce animation on the header cart icon when an item is added.
+  animateCartIcon() {
+    const cartIcon = document.querySelector(".cart");
+    if (!cartIcon) {
+      return;
+    }
+
+    cartIcon.classList.remove("cart-animate");
+    cartIcon.getBoundingClientRect();
+    cartIcon.classList.add("cart-animate");
+
+    cartIcon.addEventListener(
+      "animationend",
+      () => {
+        cartIcon.classList.remove("cart-animate");
+      },
+      { once: true }
+    );
+  }
+
+  // Dynamically displays the selected product's details by
   // inserting its information into the product-detail section.
   renderProductDetails() {
     document.querySelector(".product-detail").innerHTML = `
@@ -79,7 +95,7 @@ export default class ProductDetails {
 
     // Stop if the breadcrumb element does not exist.
     if (!breadcrumb) {
-        return;
+      return;
     }
 
     breadcrumb.innerHTML = `
@@ -87,5 +103,5 @@ export default class ProductDetails {
         <a href="/index.html">Tents</a> &gt;
         <span>${this.product.NameWithoutBrand}</span>
     `;
-}
+  }
 }

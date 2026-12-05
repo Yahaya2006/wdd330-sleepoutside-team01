@@ -14,7 +14,7 @@
   --large-font: 1.2em;
 }
 
-* {
+- {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -675,4 +675,27 @@ footer {
     color: #555;
     cursor: pointer;
   }
+}
+
+/* ===== Cart Icon Animation ===== */
+@keyframes cart-bounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.25) rotate(-10deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.cart.cart-animate a {
+  animation: cart-bounce 0.6s ease;
 }
